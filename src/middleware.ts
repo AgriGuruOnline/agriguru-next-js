@@ -7,19 +7,36 @@ import type { NextRequest } from 'next/server';
  */
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const response = NextResponse.next();
 
-  // Track page views (simplified for demo)
-  // In reality, this could integrate with PostHog or Umami at Edge.
+  // Add performance headers for static assets
+  if (pathname.startsWith('/_next/static') || pathname.startsWith('/media/') || pathname.startsWith('/assets/')) {
+    response.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  }
 
-  // PROTECTED ROUTES EXAMPLE:
-  // if (pathname.startsWith('/dashboard')) {
-  //   const token = request.cookies.get('next-auth.session-token');
-  //   if (!token) {
-  //     return NextResponse.redirect(new URL('/login', request.url));
-  //   }
-  // }
+  // Add caching for API routes (if they exist)
+  if (pathname.startsWith('/api/')) {
+    response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600');
+  }
 
-  return NextResponse.next();
+  // Add security headers
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('X-Frame-Options', 'DENY');
+  response.headers.set('X-XSS-Protection', '1; mode=block');
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  return response;
+  if (pathname.startsWith('/api/')) {
+    response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=600');
+  }
+
+  // Add security headers
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('X-Frame-Options', 'DENY');
+  response.headers.set('X-XSS-Protection', '1; mode=block');
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  return response;
 }
 
 // Config for matching only specific paths

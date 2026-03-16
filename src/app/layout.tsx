@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "@/assets/css/all.css"; // Import FontAwesome
+import "@/i18n/I18"; // Initialize i18n
 
 import { SITE_CONFIG } from "@/constants/config";
+import MainLayout from "@/components/layout/MainLayout";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { SiteProvider } from "@/context/SiteContext";
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: {
@@ -29,11 +27,40 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                const savedTheme = localStorage.getItem('theme');
+                const theme = savedTheme || 'system';
+                let resolvedTheme = 'light';
+                
+                if (theme === 'system') {
+                  resolvedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                } else {
+                  resolvedTheme = theme;
+                }
+                
+                if (resolvedTheme === 'dark') {
+                  document.documentElement.classList.add('dark');
+                }
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`antialiased`}
       >
-        {children}
+        <ThemeProvider>
+          <SiteProvider>
+            <MainLayout>
+              {children}
+            </MainLayout>
+          </SiteProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
