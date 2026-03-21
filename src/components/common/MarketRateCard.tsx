@@ -37,7 +37,7 @@ export default function MarketRateCard({ rate, onDelete }: MarketRateCardProps) 
   return (
     <div className="relative group overflow-hidden rounded-xl sm:rounded-2xl bg-card">
       {/* Swipe Delete Action (Behind Card) */}
-      <div className="absolute inset-[1px] bg-red-600 flex items-center justify-end pr-8 rounded-xl sm:rounded-2xl">
+      <div className="absolute inset-[1px] bg-[#B91C1C] flex items-center justify-end pr-8 rounded-xl sm:rounded-2xl">
         <button 
           onClick={(e) => {
             e.stopPropagation();
@@ -177,6 +177,9 @@ export default function MarketRateCard({ rate, onDelete }: MarketRateCardProps) 
                 }}
                 onOptionClick={(option) => {
                   console.log(`Option clicked: ${option} for commodity: ${rate.commodity}`);
+                  if (option === 'delete' && onDelete) {
+                    onDelete(rate.id);
+                  }
                 }}
             />
         </div>

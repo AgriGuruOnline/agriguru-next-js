@@ -639,7 +639,7 @@ const AddFavoriteOverlay: React.FC<AddFavoriteOverlayProps> = ({
               "w-full h-12 rounded-xl font-black flex items-center justify-center gap-3 transition-all active:scale-[0.98] uppercase tracking-[0.1em] text-[13px]",
               isProductAddReady || isFreightAddReady
                 ? "bg-gradient-to-r from-[#002E52] to-[#2AAF85] text-white shadow-lg shadow-agri-blue/10 hover:shadow-agri-blue/20"
-                : "bg-background dark:bg-background/60 text-[#A1A1AA] dark:text-gray-500 cursor-not-allowed border border-[#E4E4E7] dark:border-white/5 opacity-80"
+                : "bg-background dark:bg-background text-[#A1A1AA] dark:text-gray-500 cursor-not-allowed border border-[#E4E4E7] dark:border-white/5 opacity-80"
             )}
           >
             {isAdding ? (

@@ -79,7 +79,7 @@ const SearchDialog = ({
 
   return (
     <div 
-      className="absolute top-full left-0 w-full mt-2 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-300"
+      className="absolute top-full left-0 w-full mt-2 bg-background dark:bg-background border border-gray-200 dark:border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-300"
     >
       <div className="max-h-[500px] md:max-h-[600px] overflow-y-auto custom-scrollbar p-4 md:p-6 space-y-8">
         
@@ -135,9 +135,9 @@ const SearchDialog = ({
                   <div
                     key={product.id || idx}
                     onClick={() => onProductClick(product.slug)}
-                    className="group flex flex-col items-center p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-all border border-transparent hover:border-gray-100 dark:hover:border-white/10"
+                    className="group flex flex-col items-center p-3 rounded-xl hover:bg-card/50 dark:hover:bg-card/50 cursor-pointer transition-all border border-transparent hover:border-gray-100 dark:hover:border-white/10"
                   >
-                    <div className="relative w-full aspect-square bg-[#F8F9FA] dark:bg-[#252525] rounded-xl overflow-hidden mb-3">
+                    <div className="relative w-full aspect-square bg-card dark:bg-card rounded-xl overflow-hidden mb-3">
                       <img
                         src={getImageSrc(product)}
                         alt={product.name}
@@ -169,7 +169,7 @@ const SearchDialog = ({
                   onClick={() => onProductClick(product.slug)}
                   className="group cursor-pointer flex flex-col items-center"
                 >
-                  <div className="relative w-full aspect-square bg-gray-50 dark:bg-white/5 rounded-2xl overflow-hidden mb-3 border border-gray-100 dark:border-white/5 group-hover:shadow-lg transition-all">
+                  <div className="relative w-full aspect-square bg-card dark:bg-card rounded-2xl overflow-hidden mb-3 border border-gray-100 dark:border-white/5 group-hover:shadow-lg transition-all">
                     <img
                       src={getImageSrc(product)}
                       alt={product.name}
@@ -198,7 +198,7 @@ const SearchDialog = ({
 
       {/* FOOTER */}
       {!loading && (
-        <div className="bg-gray-50 dark:bg-black/20 p-4 flex justify-center border-t border-gray-200 dark:border-white/5">
+        <div className="bg-card dark:bg-card/40 p-4 flex justify-center border-t border-gray-200 dark:border-white/5">
            <button className="text-[13px] font-bold text-gray-500 hover:text-agri-blue transition-colors flex items-center gap-1.5">
              {t('need_help')} <span>{t('contact_agriguru_support')}</span>
              <i className="fa-solid fa-arrow-right text-[10px]"></i>

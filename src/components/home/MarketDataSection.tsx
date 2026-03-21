@@ -10,6 +10,8 @@ import Table, { TableRow } from '../common/Table';
 import MarketRateCard from '../common/MarketRateCard';
 import AddFavoriteOverlay from '../common/AddFavoriteOverlay';
 import { toast } from 'sonner';
+import { TriangleAlert } from 'lucide-react';
+import ConfirmationDialog from '../common/ConfirmationDialog';
 
 type TabType = 'product' | 'freight';
 
@@ -43,6 +45,8 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
   const [showWarningPopup, setShowWarningPopup] = useState(false);
   const [popupDirection, setPopupDirection] = useState<'up' | 'down'>('up');
   const [isAddOverlayOpen, setIsAddOverlayOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<string | null>(null);
   const warningTriggerRef = React.useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -108,18 +112,28 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
     }
   }, [activeTab, favoriteProducts, favoriteFreights]);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = (id: string) => {
+    setItemToDelete(id);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!itemToDelete) return;
+    
     try {
       if (activeTab === 'product') {
-        await deleteFavoriteProduct(id);
+        await deleteFavoriteProduct(itemToDelete);
         toast.success(t('product_deleted_success', 'Product removed from favorites.'));
       } else {
-        await deleteFavoriteFreight(id);
+        await deleteFavoriteFreight(itemToDelete);
         toast.success(t('freight_deleted_success', 'Freight removed from favorites.'));
       }
     } catch (error: any) {
       console.error('Failed to delete favorite:', error);
       toast.error(error?.message || t('failed_to_delete', 'Failed to remove. Please try again.'));
+    } finally {
+      setItemToDelete(null);
+      setIsDeleteDialogOpen(false);
     }
   };
 
@@ -198,14 +212,14 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
   }
 
   return (
-    <div className="py-1 sm:py-2 w-full relative group">
+    <div className="py-0.5 sm:py-1 w-full relative group">
       {/* Decorative background elements - made more subtle */}
       <div className="absolute top-0 right-1/4 -z-10 w-[400px] h-[400px] bg-agri-blue/5 blur-[120px] rounded-full pointer-events-none transition-colors duration-1000"></div>
       <div className="absolute bottom-0 left-1/4 -z-10 w-[350px] h-[350px] bg-agri-success/5 blur-[120px] rounded-full pointer-events-none transition-colors duration-1000"></div>      
 
       <div className="w-full flex flex-col items-center">
         {/* Added Section Title for a more proper 'First Section' feel */}
-        <div className="mb-4 sm:mb-6 lg:mb-2 w-full max-w-4xl px-3 text-center">
+        <div className="mb-2 sm:mb-4 lg:mb-2 w-full max-w-4xl px-3 text-center">
           <SectionTitle 
             title={t('agriguru_online', 'AgriGuru Online')}
             highlightedWords={['AgriGuru Online', 'AgriGuru', 'Online', t('agriguru_online', 'AgriGuru Online')]}
@@ -221,7 +235,7 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
               "flex-1 px-2 py-3 sm:py-3.5 rounded-lg sm:rounded-xl text-[12px] sm:text-[15px] font-bold transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-3 uppercase tracking-wider whitespace-nowrap",
               activeTab === 'product'
                 ? "bg-agri-blue text-white shadow-lg shadow-agri-blue/20"
-                : "text-gray-500 dark:text-gray-400 bg-background/50 dark:bg-background/20 hover:bg-background dark:hover:bg-background/40"
+                : "text-gray-500 dark:text-gray-400 bg-background/50 dark:bg-background/20 lg:bg-background lg:dark:bg-background hover:bg-background dark:hover:bg-background/40"
             )}
           >
             <i className={cn("fa-solid fa-box-open text-[11px] sm:text-sm", activeTab === 'product' && "animate-pulse")}></i>
@@ -233,7 +247,7 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
               "flex-1 px-2 py-3 sm:py-3.5 rounded-lg sm:rounded-xl text-[12px] sm:text-[15px] font-bold transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-3 uppercase tracking-wider whitespace-nowrap",
               activeTab === 'freight'
                 ? "bg-agri-blue text-white shadow-lg shadow-agri-blue/20"
-                : "text-gray-500 dark:text-gray-400 bg-background/50 dark:bg-background/20 hover:bg-background dark:hover:bg-background/40"
+                : "text-gray-500 dark:text-gray-400 bg-background/50 dark:bg-background/20 lg:bg-background lg:dark:bg-background hover:bg-background dark:hover:bg-background/40"
             )}
           >
             <i className={cn("fa-solid fa-ship text-[11px] sm:text-sm", activeTab === 'freight' && "animate-pulse")}></i>
@@ -246,7 +260,7 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
           {/* Mobile Card View */}
           <div className="block lg:hidden mb-6">
             {mobileCards.length > 0 ? (
-              <div className="flex flex-col gap-4 sm:gap-5 px-0">
+              <div className="flex flex-col gap-1.5 sm:gap-2 px-0">
                 {mobileCards}
               </div>
             ) : (
@@ -279,42 +293,42 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
           </div>
 
           {/* Bottom Controls - Responsive Layout */}
-          <div className="mt-6 sm:mt-8 w-full px-4">
-            {/* Mobile/Tablet Layout (up to lg) */}
-            <div className="lg:hidden flex items-center justify-center w-full gap-1.5 sm:gap-4 px-0">
+          <div className="mt-6 sm:mt-8 w-full">
+            {/* Mobile/Tablet Layout (up to lg) - Fixed order as per user request */}
+            <div className="lg:hidden flex items-center justify-center w-full gap-1 sm:gap-4 px-0">
               {/* Left: Inquiry Button */}
               <Button
-                variant="outline"
-                onClick={() => console.log(activeTab === 'product' ? 'Inquiry/Offer clicked' : 'Freight inquiry clicked')}
-                className="flex-1 min-w-0 h-10 rounded-xl bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-[11px] sm:text-[14px] uppercase tracking-tight sm:tracking-wider hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-1 sm:gap-2 shadow-sm"
+                variant="primary"
+                onClick={() => console.log(activeTab === 'product' ? 'Inquiry_Offer clicked' : 'Freight inquiry clicked')}
+                className="flex-1 min-w-0 h-10 rounded-xl font-bold text-[11px] sm:text-[14px] uppercase tracking-tighter sm:tracking-wider flex items-center justify-center shadow-lg shadow-agri-blue/10 whitespace-nowrap pl-0"
               >
-                <i className={cn("fa-solid text-agri-blue text-sm", activeTab === 'product' ? "fa-handshake" : "fa-magnifying-glass-chart")}></i>
+                {/* Icon removed for professional look & to prevent wrapping */}
                 <span className="truncate">
-                  {activeTab === 'product' ? t('Inquiry_Offer', 'Inquiry/Offer') : t('freight_inquiry', 'Freight Inq')}
+                  {activeTab === 'product' ? t('Inquiry_Offer', 'Inquiry/Offer') : t('freight_inquiry', 'Inquiry')}
                 </span>
               </Button>
 
-              {/* Center: Warning Icon */}
+              {/* Center: Triangle Icon */}
               <div className="flex items-center justify-center flex-shrink-0 self-center">
                 <button 
                   onClick={handleWarningToggle}
-                  className="flex items-center justify-center text-gray-900 dark:text-white transition-transform active:scale-90 px-1 hover:text-agri-blue"
+                  className="flex items-center justify-center text-gray-900 dark:text-white transition-transform active:scale-90 px-0.5 hover:text-agri-blue"
                   title="Market Rate Disclaimer"
                 >
-                  <i className="fa-solid fa-triangle-exclamation text-xl sm:text-2xl"></i>
+                  <TriangleAlert className="w-6 h-6 sm:w-7 sm:h-7 stroke-[1.5]" />
                 </button>
 
-                {/* Mobile Warning Popup - Using fixed positioning to ensure it stays centered on screen */}
+                {/* Mobile Warning Popup */}
                 {showWarningPopup && (
                   <div className="fixed inset-x-4 bottom-24 z-[100] animate-in fade-in zoom-in-95 slide-in-from-bottom-5 duration-300">
-                    <div className="relative bg-card border border-gray-100 dark:border-white/10 rounded-[28px] p-6 shadow-2xl backdrop-blur-xl max-w-sm mx-auto">
+                    <div className="relative bg-card border border-gray-100 dark:border-white/10 rounded-[24px] p-5 shadow-2xl backdrop-blur-xl max-w-[320px] mx-auto">
                       <div className="flex flex-col items-center text-center">
-                        <div className="w-12 h-12 rounded-full bg-agri-blue/10 flex items-center justify-center mb-4">
-                          <i className="fa-solid fa-triangle-exclamation text-agri-blue text-xl"></i>
+                        <div className="w-10 h-10 rounded-full bg-agri-blue/10 flex items-center justify-center mb-3">
+                          <TriangleAlert className="w-5 h-5 stroke-[1.5] text-agri-blue" />
                         </div>
-                        <h3 className="text-base font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">{t('standard_market_rate')}</h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6 font-medium">{t('standard_market_rate_disclaimer')}</p>
-                        <button onClick={() => setShowWarningPopup(false)} className="w-full bg-agri-blue text-white text-sm font-bold py-3.5 rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all uppercase tracking-widest">
+                        <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-1.5">{t('standard_market_rate')}</h3>
+                        <p className="text-gray-500 dark:text-gray-400 text-[13px] leading-relaxed mb-5 font-medium">{t('standard_market_rate_disclaimer')}</p>
+                        <button onClick={() => setShowWarningPopup(false)} className="w-full bg-agri-blue text-white text-[13px] font-bold py-2.5 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all uppercase tracking-widest">
                           {t('got_it')}
                         </button>
                       </div>
@@ -323,13 +337,13 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
                 )}
               </div>
 
-              {/* Right: Add Product/Freight Button */}
+              {/* Right: Add Product Button */}
               <Button
                 variant="gradient"
                 onClick={() => setIsAddOverlayOpen(true)}
-                className="flex-1 min-w-0 h-10 rounded-xl font-bold text-[11px] sm:text-[14px] uppercase tracking-tight sm:tracking-wider flex items-center justify-center gap-1 sm:gap-2 shadow-lg shadow-agri-blue/10"
+                className="flex-1 min-w-0 h-10 rounded-xl font-bold text-[11px] sm:text-[14px] uppercase tracking-tighter sm:tracking-wider flex items-center justify-center gap-0.5 sm:gap-2 shadow-lg shadow-agri-blue/10 whitespace-nowrap pr-0"
               >
-                <i className="fa-solid fa-plus-circle text-sm"></i>
+                <i className="fa-solid fa-plus-circle text-xs sm:text-sm"></i>
                 <span className="truncate">
                   {activeTab === 'product' ? t('add_product', 'Add Product') : t('add_freight', 'Add Freight')}
                 </span>
@@ -337,65 +351,73 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
             </div>
 
             {/* Laptop/Desktop Layout (lg and above) */}
-            <div className="hidden lg:flex flex-wrap items-center justify-center w-full gap-3 sm:gap-4 capitalize">
-              <Button
-                variant="outline"
-                onClick={() => console.log('Inquiry/Offer clicked')}
-                className="min-w-[160px] sm:min-w-[200px] h-12 rounded-full bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
-              >
-                <i className="fa-solid fa-handshake text-agri-blue"></i>
-                {t('Inquiry_Offer', 'Inquiry/Offer')}
-              </Button>
-
-              <div className="relative group/warning">
-                <button 
-                  ref={warningTriggerRef}
-                  onClick={handleWarningToggle}
-                  className="flex items-center justify-center text-gray-900 dark:text-white hover:text-agri-blue transition-all duration-300 active:scale-90 px-2"
-                  title="Market Rate Disclaimer"
-                >
-                  <i className="fa-solid fa-triangle-exclamation text-2xl"></i>
-                </button>
-
-                {/* Desktop Warning Popup */}
-                {showWarningPopup && (
-                  <div className="absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+16px)] z-[100] w-[300px] sm:w-[380px] animate-in fade-in zoom-in-95 slide-in-from-bottom-5 duration-300">
-                    <div className="relative bg-card border border-gray-100 dark:border-white/10 rounded-[28px] p-6 shadow-2xl backdrop-blur-xl">
-                      <div className="absolute left-1/2 -translate-x-1/2 -bottom-2 w-4 h-4 bg-card rotate-45 border-r border-b border-gray-100 dark:border-white/10" />
-                      <div className="flex flex-col items-center text-center">
-                        <div className="w-12 h-12 rounded-full bg-agri-blue/10 flex items-center justify-center mb-4">
-                          <i className="fa-solid fa-triangle-exclamation text-agri-blue text-xl"></i>
-                        </div>
-                        <h3 className="text-base font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">{t('standard_market_rate')}</h3>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6 font-medium">{t('standard_market_rate_disclaimer')}</p>
-                        <button onClick={() => setShowWarningPopup(false)} className="w-full bg-agri-blue text-white text-sm font-bold py-3.5 rounded-2xl shadow-lg hover:brightness-110 active:scale-95 transition-all uppercase tracking-widest">
-                          {t('got_it')}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {showViewMore && (
+            <div className="hidden lg:flex items-center justify-between w-full gap-4 px-0">
+              {/* Left side: Inquiry/Offer */}
+              <div className="flex-1 flex justify-start">
                 <Button
                   variant="outline"
-                  onClick={() => console.log('View all clicked')}
-                  className="min-w-[160px] sm:min-w-[200px] h-12 rounded-full bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
+                  onClick={() => console.log('Inquiry/Offer clicked')}
+                  className="min-w-[180px] xl:min-w-[220px] h-12 rounded-xl bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
                 >
-                  <i className="fa-solid fa-expand text-agri-blue"></i>
-                  {t('view_all', 'Explore All')}
+                  {t('Inquiry_Offer', 'Inquiry/Offer')}
                 </Button>
-              )}
+              </div>
 
-              <Button
-                variant="outline"
-                onClick={() => console.log('Freight inquiry clicked')}
-                className="min-w-[160px] sm:min-w-[200px] h-12 rounded-full bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
-              >
-                <i className="fa-solid fa-magnifying-glass-chart text-agri-blue"></i>
-                {t('freight_inquiry', 'Freight Inq')}
-              </Button>
+              {/* Center: Warning Triangle */}
+              <div className="flex-shrink-0 flex justify-center">
+                <div className="relative group/warning">
+                  <button 
+                    ref={warningTriggerRef}
+                    onClick={handleWarningToggle}
+                    className="flex items-center justify-center text-gray-900 dark:text-white hover:text-agri-blue transition-all duration-300 active:scale-95 px-4"
+                    title="Market Rate Disclaimer"
+                  >
+                    <TriangleAlert className="w-8 h-8 stroke-[1.2] opacity-80" />
+                  </button>
+
+                  {/* Desktop Warning Popup */}
+                  {showWarningPopup && (
+                    <div className="absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+20px)] z-[100] w-[320px] animate-in fade-in zoom-in-95 slide-in-from-bottom-5 duration-300">
+                      <div className="relative bg-card border border-gray-100 dark:border-white/10 rounded-[24px] p-5 shadow-2xl backdrop-blur-xl">
+                        <div className="absolute left-1/2 -translate-x-1/2 -bottom-2 w-4 h-4 bg-card rotate-45 border-r border-b border-gray-100 dark:border-white/10" />
+                        <div className="flex flex-col items-center text-center">
+                          <div className="w-10 h-10 rounded-full bg-agri-blue/10 flex items-center justify-center mb-3">
+                            <TriangleAlert className="w-5 h-5 stroke-[1.5] text-agri-blue" />
+                          </div>
+                          <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-1.5">{t('standard_market_rate')}</h3>
+                          <p className="text-gray-500 dark:text-gray-400 text-[13px] leading-relaxed mb-5 font-medium">{t('standard_market_rate_disclaimer')}</p>
+                          <button onClick={() => setShowWarningPopup(false)} className="w-full bg-agri-blue text-white text-[13px] font-bold py-2.5 rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all uppercase tracking-widest">
+                            {t('got_it')}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Right side: Freight Inquiry & Optional View All */}
+              <div className="flex-1 flex justify-end items-center gap-3">
+                {showViewMore && (
+                  <Button
+                    variant="outline"
+                    onClick={() => console.log('View all clicked')}
+                    className="min-w-[170px] xl:min-w-[200px] h-12 rounded-xl bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
+                  >
+                    <i className="fa-solid fa-expand text-agri-blue text-xs"></i>
+                    {t('view_all', 'Explore All')}
+                  </Button>
+                )}
+
+                <Button
+                  variant="outline"
+                  onClick={() => console.log('Freight inquiry clicked')}
+                  className="min-w-[180px] xl:min-w-[220px] h-12 rounded-xl bg-card text-gray-900 dark:text-white border border-gray-100 dark:border-white/5 font-bold text-sm uppercase tracking-widest hover:border-agri-blue hover:text-agri-blue transition-all duration-300 flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
+                >
+                  <i className="fa-solid fa-magnifying-glass-chart text-agri-blue text-xs"></i>
+                  {t('freight_inquiry', 'Freight Inquiry')}
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -406,6 +428,17 @@ const MarketDataSection: React.FC<MarketDataSectionProps> = React.memo(({
         isOpen={isAddOverlayOpen}
         onClose={() => setIsAddOverlayOpen(false)}
         activeTab={activeTab}
+      />
+
+      <ConfirmationDialog
+        isOpen={isDeleteDialogOpen}
+        onClose={() => setIsDeleteDialogOpen(false)}
+        onConfirm={confirmDelete}
+        title={t('confirm_delete', 'Wait! Are you sure?')}
+        description={t('delete_confirmation_desc', `This item will be permanently removed from your favorites. High-quality data takes effort to curate!`)}
+        confirmLabel={t('delete_anyway', 'Yes, Delete')}
+        cancelLabel={t('keep_it', 'No, Keep it')}
+        isDestructive={true}
       />
     </div>
   );

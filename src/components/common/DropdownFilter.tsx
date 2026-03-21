@@ -92,7 +92,7 @@ const DropdownFilter: React.FC<DropdownFilterProps> = ({
   const buttonClasses = cn(
     'w-full px-4 h-full text-left border transition-all duration-300 flex items-center justify-between group focus:outline-none rounded-xl',
     isDisabled 
-      ? 'bg-background dark:bg-background/60 border-gray-100 dark:border-white/5 opacity-50 cursor-not-allowed text-gray-400' 
+      ? 'bg-background dark:bg-background border-gray-100 dark:border-white/5 opacity-50 cursor-not-allowed text-gray-400' 
       : cn(
           // Background logic
           isSelected 

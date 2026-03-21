@@ -177,7 +177,7 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
           "flex items-center h-[38px] md:h-[46px] px-3 md:px-4 rounded-xl transition-all duration-300",
           "bg-background border border-gray-100 dark:border-white/5",
           "focus-within:shadow-xl focus-within:border-agri-blue/40",
-          showDropdown && "rounded-b-none border-b-transparent shadow-none bg-card"
+          showDropdown && "rounded-b-none border-b-transparent shadow-none"
         )}
       >
         {/* Search Icon */}

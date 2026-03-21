@@ -616,6 +616,7 @@ const Table: React.FC<TableProps> = ({
                               "w-full h-[42px] lg:h-[48px] appearance-none"
                             )}
                             isDisabled={!dropdownEnabled}
+                            bgVariant="background"
                             onClearSelection={() => handleFilterChange(dropdownKey, '')}
                           />
                         )}
@@ -699,7 +700,7 @@ const Table: React.FC<TableProps> = ({
                                 e.stopPropagation();
                                 onDelete(String(row.id || rowIndex));
                               }}
-                              className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-background rounded-full transition-all duration-300"
+                              className="w-6 h-6 flex items-center justify-center text-[#B91C1C] hover:bg-background rounded-full transition-all duration-300"
                               title={t('delete', 'Delete')}
                             >
                               <i className="fa-regular fa-trash-can text-[12px]"></i>
@@ -768,14 +769,6 @@ const Table: React.FC<TableProps> = ({
         onBecomeMember={() => {
           setIsBecomeMemberModalOpen(false);
           router.push('/become-member');
-        }}
-        onCheckout={(plan) => {
-          setIsBecomeMemberModalOpen(false);
-          router.push(`/become-member?plan=silver&billing=${plan}`);
-        }}
-        onViewPlans={() => {
-          setIsBecomeMemberModalOpen(false);
-          router.push('/become-member#plans');
         }}
       />
     </div>

@@ -116,7 +116,7 @@ export default function Home() {
       </div>
 
       {/* Hero / Market Data Section - First Section */}
-      <section className="relative pt-6 sm:pt-8 lg:pt-6 pb-6 sm:pb-8 overflow-hidden">
+      <section className="relative pt-2 sm:pt-4 lg:pt-6 pb-6 sm:pb-8 overflow-hidden">
         {/* Section specific decorative elements */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full -z-10 opacity-30">
           <div className="absolute top-20 right-10 w-64 h-64 bg-agri-blue/10 rounded-full blur-3xl"></div>

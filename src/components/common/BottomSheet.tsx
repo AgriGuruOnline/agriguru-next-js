@@ -79,14 +79,21 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
       color: 'text-purple-500',
       bg: 'bg-purple-500/10',
     },
-    {
-      id: 'inquiry_offer',
-      label: t('inquiry_offer', 'Inquiry/Offer'),
-      icon: 'fa-solid fa-handshake',
-      color: 'text-agri-blue',
-      bg: 'bg-agri-blue/10',
-    },
-  ];
+      {
+        id: 'inquiry_offer',
+        label: t('inquiry_offer', 'Inquiry/Offer'),
+        icon: 'fa-solid fa-handshake',
+        color: 'text-agri-blue',
+        bg: 'bg-agri-blue/10',
+      },
+      {
+        id: 'delete',
+        label: t('delete', 'Delete'),
+        icon: 'fa-solid fa-trash-can',
+        color: 'text-[#B91C1C]',
+        bg: 'bg-[#B91C1C]/10',
+      },
+    ];
 
   const handleAction = (id: OptionId) => {
     if (onOptionClick) {

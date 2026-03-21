@@ -549,5 +549,11 @@
   "product_image": "Product Image",
   "news_image": "News Image",
   "min_read": "5 min read",
-  "buy_sell": "Buy/Sell"
+  "buy_sell": "Buy/Sell",
+  "confirm_delete": "Wait! Are you sure?",
+  "delete_confirmation_desc": "This item will be permanently removed from your favorites. High-quality data takes effort to curate!",
+  "delete_anyway": "Yes, Delete",
+  "keep_it": "No, Keep it",
+  "product_deleted_success": "Product removed from favorites.",
+  "freight_deleted_success": "Freight removed from favorites."
 }
