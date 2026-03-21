@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'api.trading.agriguruonline.com',
+        hostname: 'api.trading.agriguruonline.cloud',
       },
     ],
     formats: ['image/webp', 'image/avif'],

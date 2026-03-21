@@ -53,14 +53,14 @@ const HeaderActions = ({ isSticky }: HeaderActionsProps) => {
         {!isAuthenticated ? (
           <Link href="/login" className="flex flex-col items-center group">
             <div className={cn(
-              "w-[38px] h-[38px] md:w-[58px] md:h-[58px] lg:w-[80px] lg:h-[80px] rounded-full border border-custom-gray-border/30 flex flex-col items-center justify-center bg-white dark:bg-[#1A1919] group-hover:border-agri-blue/50 transition-all duration-300 ease-in-out hover:shadow-md"
+              "w-[34px] h-[34px] md:w-[48px] md:h-[48px] lg:w-[64px] lg:h-[64px] rounded-full border border-gray-100 dark:border-white/5 flex flex-col items-center justify-center bg-background group-hover:border-agri-blue/30 transition-all duration-300 ease-in-out hover:shadow-md"
             )}>
-              <i className="fa-solid fa-circle-user text-[18px] md:text-[24px] lg:text-[28px] mb-[1px] text-gray-800 dark:text-white group-hover:text-agri-blue transition-colors"></i>
-              <span className="text-gray-800 dark:text-white group-hover:text-agri-blue text-[7px] md:text-[10px] lg:text-[12px] font-bold uppercase transition-colors tracking-tighter sm:tracking-tight">{t('login')}</span>
+              <i className="fa-solid fa-circle-user text-[16px] md:text-[20px] lg:text-[24px] lg:mb-[1px] text-gray-800 dark:text-white group-hover:text-agri-blue transition-colors"></i>
+              <span className="hidden lg:block text-gray-800 dark:text-white group-hover:text-agri-blue text-[12px] font-bold uppercase transition-colors tracking-tighter sm:tracking-tight">{t('login')}</span>
             </div>
           </Link>
         ) : (
-          <div className="w-[38px] h-[38px] md:w-[58px] md:h-[58px] lg:w-[80px] lg:h-[80px] rounded-full overflow-hidden border-2 border-agri-success cursor-pointer hover:shadow-lg transition-all duration-300 ease-in-out">
+          <div className="w-[34px] h-[34px] md:w-[48px] md:h-[48px] lg:w-[64px] lg:h-[64px] rounded-full overflow-hidden border-2 border-agri-success cursor-pointer hover:shadow-lg transition-all duration-300 ease-in-out">
              <img src="/media/app/profile-icon.svg" alt={t('profile')} className="w-full h-full object-cover" />
           </div>
         )}

@@ -16,13 +16,15 @@ import { useTranslation } from 'react-i18next';
  */
 interface HeaderProps {
   isSticky?: boolean;
+  isCategoriesHidden?: boolean;
 }
 
-const Header = ({ isSticky: propIsSticky }: HeaderProps) => {
+const Header = ({ isSticky: propIsSticky, isCategoriesHidden }: HeaderProps) => {
   const { t } = useTranslation();
   const [isStickyState, setIsStickyState] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const desktopMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   // Sync internal state with prop if provided
   const isSticky = propIsSticky !== undefined ? propIsSticky : isStickyState;
@@ -39,7 +41,10 @@ const Header = ({ isSticky: propIsSticky }: HeaderProps) => {
   // Close menu when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      const isOutsideDesktop = !desktopMenuRef.current || !desktopMenuRef.current.contains(event.target as Node);
+      const isOutsideMobile = !mobileMenuRef.current || !mobileMenuRef.current.contains(event.target as Node);
+      
+      if (isOutsideDesktop && isOutsideMobile) {
         setIsMenuOpen(false);
       }
     };
@@ -52,7 +57,7 @@ const Header = ({ isSticky: propIsSticky }: HeaderProps) => {
   return (
     <header
       className={cn(
-        "w-full h-[80px] md:h-[90px] lg:h-[110px] py-1 md:py-3 flex items-center z-50 bg-white dark:bg-[#1A1919] transition-all duration-300 ease-in-out",
+        "w-full h-[var(--tw-header-height)] flex items-center z-50 relative bg-header-footer transition-all duration-300 ease-in-out",
         isSticky && "shadow-sm"
       )}
     >
@@ -62,7 +67,32 @@ const Header = ({ isSticky: propIsSticky }: HeaderProps) => {
         <div className="hidden lg:flex items-center justify-between w-full h-full gap-10">
           {/* Left Side: Logo/Menu */}
           <div className="flex items-center w-[200px] h-full relative">
-            <HeaderLogo />
+            <div className={cn(
+              "absolute inset-0 flex items-center transition-all duration-200 transform",
+              isCategoriesHidden ? "opacity-0 invisible -translate-x-4" : "opacity-100 visible translate-x-0"
+            )}>
+              <HeaderLogo />
+            </div>
+            
+            <div className={cn(
+              "absolute inset-0 flex items-center transition-all duration-200 transform",
+              isCategoriesHidden ? "opacity-100 visible translate-x-0" : "opacity-0 invisible translate-x-4"
+            )}>
+              <div className="relative" ref={desktopMenuRef}>
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="flex items-center gap-3 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 rounded-full px-2 py-1 transition-all group"
+                >
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center group-hover:text-agri-blue dark:group-hover:text-white transition-colors">
+                    <i className="fa-solid fa-bars text-[24px]"></i>
+                  </div>
+                  <span className="font-bold text-[22px] lg:text-[25px] text-gray-800 dark:text-white">{t('menu')}</span>
+                </button>
+                {isCategoriesHidden && isMenuOpen && (
+                  <DropdownMenuTrading onClose={() => setIsMenuOpen(false)} />
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Center Side: Search Bar - Premium Appearance */}
@@ -77,27 +107,30 @@ const Header = ({ isSticky: propIsSticky }: HeaderProps) => {
         </div>
 
         {/* Mobile Header Content */}
-        <div className="flex lg:hidden items-center justify-between w-full h-full gap-3">
-          <div className="flex items-center gap-3">
-            <div className="relative" ref={menuRef}>
+        <div className="flex lg:hidden items-center justify-between w-full h-full gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="relative" ref={mobileMenuRef}>
                <button 
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full hover:bg-background transition-colors"
                >
-                 <i className="fa-solid fa-bars text-[22px] text-gray-800 dark:text-white"></i>
+                 <i className="fa-solid fa-bars text-[20px] sm:text-[22px] text-gray-800 dark:text-white"></i>
                </button>
-               {isMenuOpen && <DropdownMenuTrading onClose={() => setIsMenuOpen(false)} />}
+                {isMenuOpen && <DropdownMenuTrading onClose={() => setIsMenuOpen(false)} />}
             </div>
-            <div className="relative">
+            <div className={cn(
+              "relative transition-all duration-200 transform overflow-hidden",
+              isCategoriesHidden ? "opacity-0 invisible scale-90 w-0 -translate-x-2" : "opacity-100 visible scale-100 w-auto translate-x-0"
+            )}>
               <HeaderLogo isMobile />
             </div>
           </div>
 
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <HeaderSearch placeholder={t('search_Product')} />
           </div>
 
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 flex items-center">
             <HeaderActions />
           </div>
         </div>

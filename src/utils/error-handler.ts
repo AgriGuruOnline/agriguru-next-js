@@ -26,6 +26,6 @@ export function handleApiError(error: unknown, route: string) {
 /**
  * Standardized Success Response for API routes.
  */
-export function successResponse(data: any, status: number = 200) {
+export function successResponse(data: unknown, status: number = 200) {
   return NextResponse.json(data, { status });
 }

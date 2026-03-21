@@ -13,7 +13,7 @@ const Footer = () => {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
   const { siteSettings } = useSite();
-  const s = siteSettings?.footer_settings;
+  const s = siteSettings?.footer_settings as any;
 
   const socialMediaIcons = [
     { type: 'facebook', url: s?.facebook_link, color: '#1877F2', icon: '/media/app/facebook.svg' },
@@ -25,22 +25,22 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="footer dark:bg-[#1A1919] bg-white pb-20 sm:pb-0">
+    <footer className="footer bg-card pb-20 sm:pb-0 border-t border-gray-100 dark:border-white/5">
       {/* App Download Section (includes Logo and Socials) */}
       <FooterAppSection socialMediaIcons={socialMediaIcons} />
 
       {/* Main Menus */}
-      <div className="bg-[#EAEAEA] dark:bg-[#211F1F]">
+      <div className="bg-card">
         <Container className="py-6">
           <FooterMenus />
         </Container>
       </div>
 
       {/* Copyright Info */}
-      <div className="bg-[#EAEAEA] dark:bg-[#211F1F] border-t border-gray-border/10">
+      <div className="bg-card border-t border-gray-border/10">
         <div className="container-fixed flex flex-row justify-center items-center">
-            <div className="pt-2 pb-2 lg:p-5">
-              <div className="flex gap-2 font-normal text-[12px] sm:text-[20px] whitespace-nowrap text-gray-800 dark:text-white/90">
+            <div className="py-3 md:py-5">
+              <div className="flex gap-2 font-normal text-[11px] sm:text-[14px] lg:text-[16px] whitespace-nowrap text-gray-800 dark:text-white/90">
                 {t('copyrightWord')} &copy; {currentYear} AgriGuru. {t('all_rights_reserved')}.
               </div>
             </div>

@@ -7,7 +7,7 @@ import { cn } from '@/utils/cn';
  * Interface for the product object
  * Matches the structure from Trading API
  */
-interface Product {
+export interface Product {
   id: string | number;
   name: string;
   slug: string;

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "@/assets/css/all.css"; // Import FontAwesome
 import "@/i18n/I18"; // Initialize i18n
@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { SiteProvider } from "@/context/SiteContext";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { Toaster } from "sonner";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({
@@ -59,6 +67,7 @@ export default function RootLayout({
             <MainLayout>
               {children}
             </MainLayout>
+            <Toaster position="top-right" duration={3000} closeButton richColors expand={true} />
           </SiteProvider>
         </ThemeProvider>
       </body>

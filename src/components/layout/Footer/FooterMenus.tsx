@@ -34,7 +34,7 @@ const FooterMenus = () => {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-10">
-      {Object.entries(footerMenus).map(([title, children]: [string, MenuItem[]]) => (
+      {Object.entries(footerMenus).map(([title, children]) => (
         <div key={title} className="flex flex-col gap-4">
           <button 
             onClick={() => toggleSection(title)}
@@ -53,7 +53,7 @@ const FooterMenus = () => {
              "flex-col gap-4 lg:flex",
              openSections.includes(title) ? "flex" : "hidden"
           )}>
-            {(children || []).map((item: MenuItem) => (
+            {Array.isArray(children) && children.map((item: MenuItem) => (
               <li key={item.title}>
                 <Link 
                   href={`/${item.slug}` || '#'} 

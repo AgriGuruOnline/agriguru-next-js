@@ -27,7 +27,7 @@ const FooterAppSection = ({ socialMediaIcons = [] }: { socialMediaIcons?: Social
   };
 
   return (
-    <div className="w-full bg-white dark:bg-[#1A1919] py-10 md:py-16 overflow-hidden">
+    <div className="w-full bg-header-footer py-10 md:py-16 overflow-hidden">
       <Container>
         {/* Header Tagline & Title */}
         <div className="flex flex-col items-center gap-3 text-center mb-10 md:mb-16">
@@ -50,7 +50,7 @@ const FooterAppSection = ({ socialMediaIcons = [] }: { socialMediaIcons?: Social
             >
               <Image src="/media/app/download-apple.svg" alt="App Store" fill className="object-contain" />
             </div>
-            <div className="group relative w-[100px] md:w-[120px] lg:w-[140px] aspect-square border border-gray-100 dark:border-white/5 p-3 rounded-2xl bg-white shadow-sm hover:shadow-2xl transition-all duration-500 hover:-rotate-2">
+            <div className="group relative w-[100px] md:w-[120px] lg:w-[140px] aspect-square border border-gray-100 dark:border-white/5 p-3 rounded-2xl bg-background shadow-sm hover:shadow-2xl transition-all duration-500 hover:-rotate-2">
               <Image src="/media/app/apple-qr.svg" alt="App Store QR" fill className="object-contain p-2" />
               <div className="absolute inset-0 bg-blue-500/[0.02] opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity pointer-events-none" />
             </div>
@@ -118,7 +118,7 @@ const FooterAppSection = ({ socialMediaIcons = [] }: { socialMediaIcons?: Social
             >
               <Image src="/media/app/download-android.svg" alt="Play Store" fill className="object-contain" />
             </div>
-            <div className="group relative w-[100px] md:w-[120px] lg:w-[140px] aspect-square border border-gray-100 dark:border-white/5 p-3 rounded-2xl bg-white shadow-sm hover:shadow-2xl transition-all duration-500 hover:rotate-2">
+            <div className="group relative w-[100px] md:w-[120px] lg:w-[140px] aspect-square border border-gray-100 dark:border-white/5 p-3 rounded-2xl bg-background shadow-sm hover:shadow-2xl transition-all duration-500 hover:rotate-2">
               <Image src="/media/app/android-qr.svg" alt="Play Store QR" fill className="object-contain p-2" />
               <div className="absolute inset-0 bg-green-500/[0.02] opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity pointer-events-none" />
             </div>

@@ -1,7 +1,6 @@
 'use client';
 
 import Image from "next/image";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import Container from "@/components/common/Container";
 import PageHeader from "@/components/common/PageHeader";
@@ -16,11 +15,11 @@ const FloatingButtons = dynamic(() => import("./FloatingButtons"), {
 export default function AboutUsPage() {
 
   return (
-    <main className="min-h-screen bg-white dark:bg-bg-dark-primary font-sans overflow-x-hidden relative">
+    <main className="min-h-screen bg-background font-sans overflow-x-hidden relative">
       <PageHeader title="About Us" />
 
       {/* Hero Section */}
-      <section className="py-12 md:py-20 bg-white dark:bg-bg-dark-primary">
+      <section className="py-12 md:py-20 bg-background">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -54,7 +53,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Solutions Section */}
-      <section className="py-24 bg-white dark:bg-bg-dark-primary">
+      <section className="py-24 bg-background">
         <Container>
           <h2 className="text-3xl md:text-5xl font-black text-center text-gray-800 dark:text-white mb-20 tracking-tight">
             Three Global Trade Problems Solutions by AgriGuru Online
@@ -103,7 +102,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-24 bg-white dark:bg-[#1A1919]">
+      <section className="py-24 bg-background">
         <Container>
           <div className="flex flex-col lg:flex-row items-center gap-20">
             <div className="lg:w-1/2">

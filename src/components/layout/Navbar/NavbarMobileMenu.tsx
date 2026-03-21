@@ -26,7 +26,7 @@ const NavbarMobileMenu = () => {
   ];
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 w-full h-[70px] bg-white dark:bg-[#1A1919] border-t border-gray-border/10 dark:border-white/10 z-[100] flex items-center shadow-[0_-4px_10px_rgba(0,0,0,0.03)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+    <div className="lg:hidden fixed bottom-0 left-0 w-full h-[4.5rem] bg-header-footer border-t border-gray-border/10 dark:border-white/10 z-[100] flex items-center shadow-[0_-4px_10px_rgba(0,0,0,0.03)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
       <div className="flex justify-around items-center w-full px-2">
         {menuItems.map((item) => {
           const active = pathname === item.path;
@@ -44,7 +44,7 @@ const NavbarMobileMenu = () => {
                  <i className={cn(item.icon, "text-[22px]")}></i>
               </div>
               <span className={cn(
-                "text-[12px] font-medium transition-colors",
+                "text-[12px] font-medium transition-colors text-center whitespace-nowrap",
                 active ? "text-agri-blue" : "text-gray-600 dark:text-gray-400"
               )}>
                 {item.title}

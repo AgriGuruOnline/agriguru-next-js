@@ -7,6 +7,7 @@ import * as yup from 'yup';
 import { useTranslation } from 'react-i18next';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
+import type { CountryCode } from 'libphonenumber-js';
 import PhoneInput from './PhoneInput';
 import { useCountries, Country } from '@/hooks/useCountries';
 import { countries as staticCountries } from '@/constants/countries';
@@ -49,8 +50,8 @@ const createSchema = (countries: Country[]) => yup.object({
         const cleanedValue = value.replace(/[^\d+]/g, '');
         
         // Find selected country info
-        const country = countries.find(c => c.name === selectedCountryName);
-        const countryCode = country?.code?.toUpperCase() as any;
+      const country = countries.find(c => c.name === selectedCountryName);
+      const countryCode = (country?.code?.toUpperCase() || undefined) as CountryCode | undefined;
 
         // Hint the parser with the selected country code
         const phoneNumber = parsePhoneNumberFromString(cleanedValue, countryCode);
@@ -105,7 +106,7 @@ const createSchema = (countries: Country[]) => yup.object({
         }
 
         return true;
-      } catch (error) {
+      } catch {
         return false;
       }
     }),
@@ -130,7 +131,7 @@ interface ContactUsFormProps {
 }
 
 const ContactUsForm: React.FC<ContactUsFormProps> = ({ onSubmit, isSubmitting = false }) => {
-  const { countries: apiCountries, loading: countriesLoading } = useCountries();
+  const { countries: apiCountries } = useCountries();
   const { t } = useTranslation();
   const { executeRecaptcha } = useGoogleReCaptcha();
   
@@ -217,7 +218,7 @@ const ContactUsForm: React.FC<ContactUsFormProps> = ({ onSubmit, isSubmitting = 
   };
 
 
-  const baseInputClasses = "w-full px-4 py-3 bg-gray-50 dark:bg-bg-dark-primary border rounded-xl focus:outline-none transition-all placeholder:text-gray-400 text-sm font-medium";
+  const baseInputClasses = "w-full px-4 py-3 bg-background border rounded-xl focus:outline-none transition-all placeholder:text-gray-400 text-sm font-medium";
   const defaultBorderClasses = "border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-agri-blue/20 focus:border-agri-blue";
   const errorBorderClasses = "border-agri-error focus:border-agri-error focus:ring-2 focus:ring-agri-error/20";
   const labelClasses = "block text-[12px] font-bold mb-1.5 ml-1 uppercase tracking-wider transition-colors";
@@ -225,7 +226,7 @@ const ContactUsForm: React.FC<ContactUsFormProps> = ({ onSubmit, isSubmitting = 
   const errorLabelColor = "text-agri-error dark:text-agri-error";
 
   return (
-    <div className="bg-white dark:bg-bg-dark-secondary rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-10 h-full flex flex-col">
+    <div className="bg-card rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-10 h-full flex flex-col">
       <div className="mb-10">
         <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
           Send a <span className="text-agri-blue">Message</span>

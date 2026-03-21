@@ -12,6 +12,8 @@ const SearchDialog = dynamic(() => import('./SearchDialog'), {
   ssr: false
 });
 
+import type { Product } from './SearchDialog';
+
 interface HeaderSearchProps {
   className?: string;
   placeholder?: string;
@@ -20,7 +22,7 @@ interface HeaderSearchProps {
 import { useTranslation } from 'react-i18next';
 
 // Global promise to deduplicate discovery data fetching across remounts
-let discoveryPromise: Promise<any> | null = null;
+let discoveryPromise: Promise<[Product[], Product[], Product[]]> | null = null;
 
 /**
  * PREMIUM HEADER SEARCH COMPONENT
@@ -36,10 +38,10 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
   const [showDropdown, setShowDropdown] = useState(false);
   
   // Data for the dialog
-  const [frequentProducts, setFrequentProducts] = useState<any[]>([]);
-  const [marketedProducts, setMarketedProducts] = useState<any[]>([]);
-  const [bestSellerProducts, setBestSellerProducts] = useState<any[]>([]);
-  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [frequentProducts, setFrequentProducts] = useState<Product[]>([]);
+  const [marketedProducts, setMarketedProducts] = useState<Product[]>([]);
+  const [bestSellerProducts, setBestSellerProducts] = useState<Product[]>([]);
+  const [searchResults, setSearchResults] = useState<Product[]>([]);
   
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -143,13 +145,13 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
   /**
    * Shortcut detection and OS-specific UI
    */
-  const [osShortcut, setOsShortcut] = useState('⌘K');
+  const [osShortcut, setOsShortcut] = useState('⌘ K');
 
   useEffect(() => {
     // Detect OS
     const ua = typeof window !== 'undefined' ? navigator.userAgent.toLowerCase() : '';
     const isMac = ua.includes('mac');
-    setOsShortcut(isMac ? '⌘K' : 'Ctrl+K');
+    setOsShortcut(isMac ? '⌘ K' : 'Ctrl K');
 
     // Add Shortcut Listener
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -168,20 +170,20 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
   }, []);
 
   return (
-    <div className={cn("relative w-full z-[50]", className)} ref={searchRef}>
+    <div className={cn("relative w-full z-[50] group", className)} ref={searchRef}>
       {/* SEARCH INPUT BOX */}
       <div 
         className={cn(
-          "flex items-center h-[38px] md:h-[46px] px-4 rounded-xl transition-all duration-300",
-          "bg-gray-100 dark:bg-[#252525] border border-transparent",
-          "focus-within:bg-white dark:focus-within:bg-[#1A1A1A] focus-within:border-agri-blue/30 focus-within:shadow-[0_0_20px_rgba(30,144,255,0.1)]",
-          showDropdown && "rounded-b-none border-b-transparent shadow-none bg-white dark:bg-[#1A1A1A]"
+          "flex items-center h-[38px] md:h-[46px] px-3 md:px-4 rounded-xl transition-all duration-300",
+          "bg-background border border-gray-100 dark:border-white/5",
+          "focus-within:shadow-xl focus-within:border-agri-blue/40",
+          showDropdown && "rounded-b-none border-b-transparent shadow-none bg-card"
         )}
       >
         {/* Search Icon */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 md:gap-3">
           <i className={cn(
-            "fa-sharp fa-solid fa-magnifying-glass transition-colors duration-300",
+            "fa-sharp fa-solid fa-magnifying-glass transition-colors duration-300 text-[14px] md:text-[16px]",
             isLoading ? "text-agri-blue animate-pulse" : "text-gray-400 dark:text-gray-500",
             (searchTerm || showDropdown) && "text-agri-blue"
           )}></i>
@@ -201,15 +203,15 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
                inputRef.current?.blur();
             }
           }}
-          className="flex-1 bg-transparent border-none outline-none px-3 text-[14px] md:text-[16px] text-gray-900 dark:text-white placeholder:text-gray-400 font-medium h-full"
+          className="flex-1 bg-transparent border-none outline-none px-2 md:px-3 text-[14px] md:text-[15px] text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 font-medium h-full min-w-0"
         />
 
         {/* Clear/Loading Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
           {searchTerm && (
             <button
               onClick={handleClear}
-              className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-agri-error transition-colors"
+              className="w-5 h-5 md:w-6 md:h-6 flex items-center justify-center text-gray-400 hover:text-agri-error transition-colors"
             >
               <i className="fa-solid fa-circle-xmark"></i>
             </button>
@@ -217,9 +219,8 @@ const HeaderSearch = ({ className, placeholder }: HeaderSearchProps) => {
           
           {/* Command Palette style indicator */}
           {!searchTerm && !isLoading && (
-            <div className="hidden md:flex items-center gap-1 px-1.5 py-0.5 rounded bg-gray-200 dark:bg-white/10 text-[12px] font-bold text-gray-500 cursor-default">
-               <span className="text-[14px]">{osShortcut.includes('⌘') ? '⌘' : ''}</span>
-               <span>{osShortcut.includes('⌘') ? 'K' : 'Ctrl+K'}</span>
+            <div className="hidden md:flex items-center px-1.5 py-0.5 rounded-md bg-card border border-black/5 dark:border-white/5 text-[10px] font-bold text-gray-400 dark:text-gray-500 cursor-default">
+               <span>{osShortcut}</span>
             </div>
           )}
         </div>

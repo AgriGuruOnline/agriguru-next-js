@@ -31,7 +31,7 @@ const DropdownMenuTrading = ({ onClose }: { onClose: () => void }) => {
   ];
 
   return (
-    <div className="absolute top-full left-0 mt-0 min-w-[250px] bg-white dark:bg-[#1A1919] shadow-xl dark:shadow-2xl border border-gray-border/10 dark:border-white/10 rounded-br-[10px] rounded-bl-[10px] py-2 z-[100] animate-in fade-in slide-in-from-top-2 duration-200">
+    <div className="absolute top-full left-0 mt-0 min-w-[250px] bg-header-footer shadow-xl dark:shadow-2xl border border-gray-border/10 dark:border-white/10 rounded-br-[10px] rounded-bl-[10px] py-2 z-[100] animate-in fade-in slide-in-from-top-2 duration-200">
       <div className="flex flex-col">
         {menuItems.map((item) => (
           <Link

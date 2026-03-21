@@ -40,7 +40,7 @@ const AnnouncementBar = () => {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMarketingLoading, setIsMarketingLoading] = useState(true);
   const langRef = useRef<HTMLDivElement>(null);
-  
+
   useEffect(() => {
     const fetchHeaders = async () => {
       try {
@@ -114,22 +114,22 @@ const AnnouncementBar = () => {
 
   if (siteIsLoading || isMarketingLoading) return <div className="h-[28px] sm:h-[36px]" style={{ background: 'linear-gradient(90deg, #002E52 0%, #2AAF85 100%)' }} />;
 
-  const appStoreLink = siteSettings?.footer_settings?.app_store_link || "https://apps.apple.com/in/app/agriguru-online/id6472804536";
+  const appStoreLink = (siteSettings as any)?.footer_settings?.app_store_link || "https://apps.apple.com/in/app/agriguru-online/id6472804536";
 
   return (
-    <div 
-      className="w-full h-[28px] sm:h-[36px] flex items-center z-[60] relative overflow-hidden"
+    <div
+      className="w-full h-[28px] sm:h-[36px] flex items-center z-[60] relative"
       style={{
         background: 'linear-gradient(90deg, #002E52 0%, #2AAF85 100%)'
       }}
     >
       <Container className="flex justify-between items-center h-full relative">
         {/* Left Side: Animated Messages */}
-        <div className="flex items-center h-full overflow-hidden flex-1 min-w-0 lg:mr-4 justify-center lg:justify-start">
+        <div className="flex items-center h-full overflow-hidden flex-1 min-w-0 lg:mr-4 justify-start">
           {marketingHeaders.length > 0 && marketingHeaders[currentIndex] ? (
             <div
               className={cn(
-                'flex items-center text-white font-medium cursor-pointer transition-all duration-500 ease-in-out w-full justify-center lg:justify-start',
+                'flex items-center text-white font-medium cursor-pointer transition-all duration-500 ease-in-out w-full justify-start',
                 'text-[10px] sm:text-[12px] md:text-[13px]',
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
               )}
@@ -152,21 +152,21 @@ const AnnouncementBar = () => {
           )}
         </div>
 
-        {/* Right Side: Actions - Hidden on Mobile/Tablet as per user request */}
-        <div className="hidden lg:flex items-center gap-2 sm:gap-4 lg:gap-6 h-full text-white shrink-0">
-          <div className="flex items-center gap-4 lg:gap-6 h-full">
-            <Link href={appStoreLink} target="_blank" className="hidden lg:flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <i className="fa-solid fa-mobile-screen-button text-[12px]"></i>
-              <span className="text-[12px] font-medium whitespace-nowrap">{t('download_application')}</span>
-            </Link>
-            
-            <Link href="/contact-us" className="hidden lg:flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <i className="fa-solid fa-headset text-[12px]"></i>
-              <span className="text-[12px] font-medium whitespace-nowrap">{t('contact_us')}</span>
+        {/* Right Side: Actions - Improved visibility for all screens */}
+        <div className="flex items-center gap-1.5 sm:gap-4 lg:gap-6 h-full text-white shrink-0">
+          <div className="flex items-center gap-3 sm:gap-4 lg:gap-6 h-full">
+            <Link href={appStoreLink} target="_blank" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <i className="fa-solid fa-mobile-screen-button text-[14px] sm:text-[12px]"></i>
+              <span className="text-[12px] font-medium whitespace-nowrap hidden xl:inline">{t('download_application')}</span>
             </Link>
 
-            <div className="relative h-full flex items-center" ref={langRef} id="language-selector">
-              <div 
+            <Link href="/contact-us" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <i className="fa-solid fa-headset text-[14px] sm:text-[12px]"></i>
+              <span className="text-[12px] font-medium whitespace-nowrap hidden xl:inline">{t('contact_us')}</span>
+            </Link>
+
+            <div className="relative h-full hidden xl:flex items-center" ref={langRef} id="language-selector">
+              <div
                 id="language-dropdown-trigger"
                 className="flex items-center gap-1.5 cursor-pointer hover:opacity-80 transition-opacity h-full px-1 sm:px-2"
                 onClick={(e) => {
@@ -183,16 +183,16 @@ const AnnouncementBar = () => {
 
               {/* Language Dropdown */}
               {isLangOpen && (
-                <div className="absolute top-full right-0 mt-0 w-36 bg-white dark:bg-[#26272F] shadow-xl border border-gray-border/20 rounded-b-lg overflow-hidden z-[100] py-1 animate-in fade-in slide-in-from-top-1 duration-200">
+                <div className="absolute top-full right-0 mt-0 w-36 bg-header-footer shadow-xl border border-gray-border/20 rounded-b-lg overflow-hidden z-[100] py-1 animate-in fade-in slide-in-from-top-1 duration-200">
                   {availableLanguages.map((lang: Language) => (
-                    <div 
-                      key={lang.code} 
+                    <div
+                      key={lang.code}
                       id={`language-option-${lang.code}`}
                       className={cn(
                         "px-4 py-2 flex items-center gap-3 text-[13px] cursor-pointer transition-colors",
-                        matchingLang === lang.code 
-                          ? "bg-gray-100 dark:bg-white/10 text-agri-blue font-semibold" 
-                          : "text-gray-800 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5"
+                        matchingLang === lang.code
+                          ? "bg-background text-agri-blue font-semibold"
+                          : "text-gray-800 dark:text-white hover:bg-background/80"
                       )}
                       onClick={() => changeLanguage(lang.code)}
                     >
@@ -206,9 +206,9 @@ const AnnouncementBar = () => {
             </div>
           </div>
 
-          {/* Theme Toggle remains visible on desktop */}
-          <div className="flex items-center sm:border-l border-white/20 sm:pl-3 sm:ml-1 gap-4">
-             <ThemeToggleAll />
+          {/* Theme Toggle visible only on desktop */}
+          <div className="hidden xl:flex items-center border-l border-white/20 pl-2 lg:pl-3 ml-0 lg:ml-1 gap-4">
+            <ThemeToggleAll />
           </div>
         </div>
 

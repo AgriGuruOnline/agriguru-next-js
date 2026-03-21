@@ -14,7 +14,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-8 text-center dark:bg-black">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-8 text-center">
       <div className="space-y-2">
         <h1 className="text-8xl font-black text-zinc-100 dark:text-zinc-900 select-none">404</h1>
         <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Page not found</h2>

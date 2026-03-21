@@ -21,7 +21,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white px-8 text-center dark:bg-black">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-8 text-center">
       <div className="space-y-4">
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30">
           <svg

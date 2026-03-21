@@ -2,13 +2,11 @@
 
 import WorldMap from "@/components/ui/world-map";
 import { motion } from "motion/react";
-import { useTranslation } from 'react-i18next';
 
 const MapCard = () => {
-  const { t } = useTranslation();
 
   return (
-    <div className="bg-white dark:bg-bg-dark-secondary rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-8 flex flex-col min-h-[500px] w-full items-center justify-center overflow-hidden">
+    <div className="bg-card rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-8 flex flex-col min-h-[500px] w-full items-center justify-center overflow-hidden">
       <div className="max-w-7xl mx-auto text-center mb-8">
         <p className="font-bold text-xl md:text-3xl dark:text-white text-black">
           Remote{" "}

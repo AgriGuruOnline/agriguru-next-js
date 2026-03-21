@@ -9,10 +9,10 @@ const ContactCard: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="bg-white dark:bg-bg-dark-secondary rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-8 space-y-8 h-full">
+    <div className="bg-card rounded-2xl border border-gray-100 dark:border-white/5 shadow-sm p-6 md:p-8 space-y-8 h-full">
       {/* Branch Info */}
       <div className="flex items-center gap-4">
-        <div className="w-12 h-12 bg-gray-50 dark:bg-bg-dark-primary rounded-xl flex items-center justify-center shrink-0 border border-gray-100 dark:border-white/5 overflow-hidden">
+        <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center shrink-0 border border-gray-100 dark:border-white/5 overflow-hidden">
           <Image 
             src="/media/flags/india.svg" 
             alt="India Flag" 
@@ -53,21 +53,21 @@ const ContactCard: React.FC = () => {
       {/* Contact Links */}
       <div className="grid grid-cols-1 gap-4 pt-4">
         <a href="mailto:contact@agriguruonline.com" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-lg bg-gray-50 dark:bg-bg-dark-primary flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
+          <div className="w-9 h-9 rounded-lg bg-background flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
             <i className="fa-solid fa-envelope text-sm"></i>
           </div>
           <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-agri-blue transition-colors">contact@agriguruonline.com</span>
         </a>
         
         <a href="tel:+918980131000" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-lg bg-gray-50 dark:bg-bg-dark-primary flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
+          <div className="w-9 h-9 rounded-lg bg-background flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
             <i className="fa-solid fa-phone-volume text-sm"></i>
           </div>
           <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-agri-blue transition-colors">+91 89801 31000</span>
         </a>
 
         <a href="https://www.agriguruonline.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-lg bg-gray-50 dark:bg-bg-dark-primary flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
+          <div className="w-9 h-9 rounded-lg bg-background flex items-center justify-center text-gray-400 group-hover:text-agri-blue group-hover:bg-agri-blue/10 transition-all">
             <i className="fa-solid fa-globe text-sm"></i>
           </div>
           <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 group-hover:text-agri-blue transition-colors">www.agriguruonline.com</span>

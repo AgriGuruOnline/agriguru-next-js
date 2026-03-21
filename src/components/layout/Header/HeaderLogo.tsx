@@ -21,7 +21,7 @@ const HeaderLogo = ({ className, isMobile }: HeaderLogoProps) => {
   return (
     <div className={cn("flex items-center", className)}>
       <Link href="/" className="relative flex items-center gap-2 group">
-        <div className="relative h-[38px] w-[38px] md:h-[58px] md:w-[58px] lg:h-[80px] lg:w-[80px] transition-transform duration-300 group-hover:scale-105">
+        <div className="relative h-[34px] w-[34px] md:h-[48px] md:w-[48px] lg:h-[64px] lg:w-[64px] transition-transform duration-300 group-hover:scale-105">
           {/* Light Mode Logo */}
           <div className="dark:hidden relative w-full h-full">
             <Image

@@ -47,12 +47,12 @@ const CountrySelect: React.FC<CountrySelectProps> = ({
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      setSearchTerm('');
-      setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, 0);
-    }
+    if (!isOpen) return;
+    const timer = setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
   const filteredCountries = countries.filter(country =>
@@ -69,10 +69,15 @@ const CountrySelect: React.FC<CountrySelectProps> = ({
     <div className={cn("relative w-full", className)} ref={dropdownRef}>
       <button
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+      onClick={() => {
+        if (!isOpen) {
+          setSearchTerm('');
+        }
+        setIsOpen((prev) => !prev);
+      }}
         onBlur={onBlur}
         className={cn(
-          "w-full px-4 py-3 bg-gray-50 dark:bg-bg-dark-primary border rounded-xl flex items-center justify-between transition-all text-sm font-medium",
+          "w-full px-4 py-3 bg-background border rounded-xl flex items-center justify-between transition-all text-sm font-medium",
           error
             ? "border-agri-error ring-2 ring-agri-error/20"
             : "border-gray-200 dark:border-white/10 focus:ring-2 focus:ring-agri-blue/20 focus:border-agri-blue",
@@ -104,15 +109,15 @@ const CountrySelect: React.FC<CountrySelectProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 top-full left-0 mt-2 w-full bg-white dark:bg-bg-dark-secondary border border-gray-200 dark:border-white/10 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 max-h-[400px] flex flex-col">
-          <div className="p-2 border-b border-gray-100 dark:border-white/10 bg-white dark:bg-bg-dark-secondary sticky top-0">
+        <div className="absolute z-50 top-full left-0 mt-2 w-full bg-card border border-gray-200 dark:border-white/10 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 max-h-[400px] flex flex-col">
+          <div className="p-2 border-b border-gray-100 dark:border-white/10 bg-card sticky top-0">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 ref={searchInputRef}
                 type="text"
                 placeholder="Search country..."
-                className="w-full pl-9 pr-4 py-2 text-sm bg-gray-50 dark:bg-white/5 border border-transparent focus:border-agri-blue/30 rounded-lg focus:outline-none transition-all dark:text-white dark:placeholder:text-gray-500"
+                className="w-full pl-9 pr-4 py-2 text-sm bg-background border border-transparent focus:border-agri-blue/30 rounded-lg focus:outline-none transition-all dark:text-white dark:placeholder:text-gray-500"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -127,7 +132,7 @@ const CountrySelect: React.FC<CountrySelectProps> = ({
                   type="button"
                   onClick={() => handleSelect(country)}
                   className={cn(
-                    "flex items-center gap-3 w-full px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group",
+                    "flex items-center gap-3 w-full px-4 py-3 text-left hover:bg-background transition-colors group",
                     value === country.name && "bg-agri-blue/5 dark:bg-agri-blue/10"
                   )}
                 >

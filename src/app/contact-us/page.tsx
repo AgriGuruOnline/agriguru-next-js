@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 import PageHeader from "@/components/common/PageHeader";
 import ContactCard from "@/components/common/ContactCard";
@@ -19,7 +18,6 @@ type ContactFormData = {
 };
 
 export default function ContactUsPage() {
-  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (data: ContactFormData) => {

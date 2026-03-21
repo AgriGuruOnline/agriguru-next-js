@@ -11,7 +11,7 @@ export interface Country {
   translations?: { name: string; lang_code: string }[];
 }
 
-let cachedCountries: { [lang: string]: Country[] } = {};
+const cachedCountries: { [lang: string]: Country[] } = {};
 
 const IMAGE_BASE_URL = 'https://assets.agriguruonline.com/';
 
@@ -28,6 +28,15 @@ export function useCountries(langOverride?: string) {
       return;
     }
 
+    type CountryApiResponse = {
+      id: string;
+      name: string;
+      iso2?: string;
+      iso3?: string;
+      phone_code?: string;
+      flag?: string;
+    };
+
     async function fetchCountries() {
       try {
         const response = await fetch(`/api/countries?lang_code=${lang}`);
@@ -38,7 +47,7 @@ export function useCountries(langOverride?: string) {
         
         // Map API data to the structure used in the app if necessary
         // The app expects: { name, code, dialCode, flag }
-        const mappedCountries = apiData.map((c: any) => {
+        const mappedCountries = (apiData as CountryApiResponse[]).map((c) => {
           let name = c.name;
           const code = (c.iso2 || '').toUpperCase();
           let dialCode = c.phone_code || '';

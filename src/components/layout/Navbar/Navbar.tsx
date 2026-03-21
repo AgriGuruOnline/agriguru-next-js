@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import Container from '@/components/common/Container';
 import { cn } from '@/utils/cn';
 import DropdownMenuTrading from '../Header/DropdownMenuTrading';
-import { useSite } from '@/context/SiteContext';
+import { useSite, MenuItem } from '@/context/SiteContext';
 
 import { useTranslation } from 'react-i18next';
 
@@ -16,9 +16,11 @@ import { useTranslation } from 'react-i18next';
  * Dynamically handles category overflow into a "More" menu.
  */
 
-interface NavbarProps {}
+interface NavbarProps {
+  isCategoriesHidden?: boolean;
+}
 
-const Navbar = ({}: NavbarProps) => {
+const Navbar = ({ isCategoriesHidden }: NavbarProps) => {
   const { t } = useTranslation();
   const { siteSettings, isLoading } = useSite();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,7 +31,7 @@ const Navbar = ({}: NavbarProps) => {
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
   const moreBtnRef = useRef<HTMLDivElement>(null);
 
-  const menuItems = siteSettings?.menu || [];
+  const menuItems: MenuItem[] = useMemo(() => siteSettings?.menu ?? [], [siteSettings?.menu]);
   
   // Calculate visible vs more items based on visibleCount state
   // If visibleCount is null, we assume everything is visible until measured
@@ -38,7 +40,7 @@ const Navbar = ({}: NavbarProps) => {
   const moreItems = menuItems.slice(actualVisibleCount);
 
   // Dynamic measurement for overflow
-  const calculateVisibleItems = () => {
+  const calculateVisibleItems = useCallback(() => {
     if (!containerRef.current || menuItems.length === 0) return;
 
     // Use up to 95% of the container width for categories
@@ -97,17 +99,17 @@ const Navbar = ({}: NavbarProps) => {
 
     // Update state to show only those that fit
     setVisibleCount(newVisibleCount);
-  };
+  }, [menuItems]);
 
   // Recalculate on resize
   useEffect(() => {
     if (!isLoading && menuItems.length > 0) {
-      // Immediate trigger then a delayed one to handle slow font loading
-      calculateVisibleItems();
-      const timer = setTimeout(calculateVisibleItems, 300);
+      const runMeasurement = () => calculateVisibleItems();
+      const initialTimer = setTimeout(runMeasurement, 0);
+      const delayedTimer = setTimeout(runMeasurement, 300);
       
       const resizeObserver = new ResizeObserver(() => {
-        calculateVisibleItems();
+        runMeasurement();
       });
       
       if (containerRef.current) {
@@ -115,11 +117,12 @@ const Navbar = ({}: NavbarProps) => {
       }
       
       return () => {
-        clearTimeout(timer);
+        clearTimeout(initialTimer);
+        clearTimeout(delayedTimer);
         resizeObserver.disconnect();
       };
     }
-  }, [isLoading, menuItems.length]);
+  }, [isLoading, menuItems.length, calculateVisibleItems]);
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -137,15 +140,21 @@ const Navbar = ({}: NavbarProps) => {
     };
   }, [isMenuOpen]);
 
-  if (isLoading) return <div className="hidden lg:block h-[56px] py-1 bg-white dark:bg-[#1A1919]" />;
+  if (isLoading) return <div className="hidden lg:block h-[56px] py-1 bg-header-footer" />;
 
   return (
     <nav 
-      className="hidden lg:flex w-full h-[56px] py-1 bg-white dark:bg-[#1A1919] items-center z-40 relative border-t border-gray-100 dark:border-white/5"
+      className="hidden lg:flex w-full h-[56px] py-1 bg-header-footer items-center z-40 relative border-t border-gray-100 dark:border-white/5"
     >
       <Container className="flex items-center w-full h-full relative py-0 mb-0">
         {/* LEFT SIDE AREA (PORTION FOR MENU - approx 15%) */}
-        <div className="w-[15%] flex-shrink-0 flex items-center h-full" ref={menuRef}>
+        <div 
+          className={cn(
+            "w-[15%] flex-shrink-0 flex items-center h-full transition-all duration-200",
+            isCategoriesHidden ? "opacity-0 invisible pointer-events-none -translate-x-4" : "opacity-100 visible translate-x-0"
+          )} 
+          ref={menuRef}
+        >
           <div className="relative">
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -171,7 +180,7 @@ const Navbar = ({}: NavbarProps) => {
               - whitespace-nowrap and w-max ensures items don't wrap while measuring.
           */}
           <div className="absolute top-0 left-0 h-full flex items-center gap-6 xl:gap-8 2xl:gap-10 opacity-0 pointer-events-none invisible whitespace-nowrap w-max">
-            {menuItems.map((item: any, idx: number) => (
+            {menuItems.map((item, idx) => (
               <div 
                 key={`measure-${idx}`} 
                 ref={el => { itemsRef.current[idx] = el; }}
@@ -189,7 +198,7 @@ const Navbar = ({}: NavbarProps) => {
 
           {/* ACTUAL NAVIGATION LIST */}
           <ul className="flex flex-row gap-6 xl:gap-8 2xl:gap-10 items-center h-full relative ml-auto">
-            {visibleItems.map((item: any) => (
+            {visibleItems.map((item) => (
               <li key={item.title} className="flex items-center whitespace-nowrap h-full">
                 <Link
                   href={item.path || `/${item.slug}`}
@@ -217,9 +226,9 @@ const Navbar = ({}: NavbarProps) => {
                 </button>
                 
                 <div className="absolute top-full right-0 pt-0 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-[60] min-w-[240px]">
-                  <div className="mt-[1px] bg-white dark:bg-[#1C1C1E] shadow-xl dark:shadow-2xl border border-gray-100 dark:border-white/10 rounded-b-xl overflow-hidden translate-y-2 group-hover:translate-y-0 transition-transform duration-200">
+                  <div className="mt-[1px] bg-header-footer shadow-xl dark:shadow-2xl border border-gray-100 dark:border-white/10 rounded-b-xl overflow-hidden translate-y-2 group-hover:translate-y-0 transition-transform duration-200">
                     <div className="flex flex-col py-2">
-                       {moreItems.map((subItem: any) => (
+                       {moreItems.map((subItem) => (
                         <Link
                           key={subItem.title}
                           href={subItem.path || `/${subItem.slug}`}

@@ -6,7 +6,6 @@ import Header from './Header/Header';
 import Navbar from './Navbar/Navbar';
 import Footer from './Footer/Footer';
 import NavbarMobileMenu from './Navbar/NavbarMobileMenu';
-import Container from '@/components/common/Container';
 import { cn } from '@/utils/cn';
 import { useTranslation } from 'react-i18next';
 
@@ -28,6 +27,7 @@ interface MainLayoutProps {
 const MainLayout = React.memo(({ children }: MainLayoutProps) => {
   const { i18n } = useTranslation();
   const [isSticky, setIsSticky] = useState(false);
+  const [isCategoriesHidden, setIsCategoriesHidden] = useState(false);
   const [isChangingLang, setIsChangingLang] = useState(false);
 
   useEffect(() => {
@@ -37,11 +37,12 @@ const MainLayout = React.memo(({ children }: MainLayoutProps) => {
       // Trigger sticky mode as soon as user scrolls
       const threshold = 10;
       
-      if (scrollY > threshold) {
-        setIsSticky(true);
-      } else {
-        setIsSticky(false);
-      }
+      // Threshold for categories (Navbar) transition
+      // Set to 10 to match sticky trigger for an "immediate" feel upon scrolling
+      const categoriesThreshold = 10;
+
+      setIsSticky(scrollY > threshold);
+      setIsCategoriesHidden(scrollY > categoriesThreshold);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -74,7 +75,7 @@ const MainLayout = React.memo(({ children }: MainLayoutProps) => {
 
   return (
     <div className={cn(
-      "flex grow flex-col bg-white dark:bg-[#1A1919] transition-opacity duration-500 ease-in-out",
+      "flex grow flex-col bg-background transition-all duration-500 ease-in-out",
       isChangingLang ? "opacity-0" : "opacity-100"
     )}>
       {/* 
@@ -84,19 +85,19 @@ const MainLayout = React.memo(({ children }: MainLayoutProps) => {
       */}
       <div 
         className={cn(
-          "sticky top-0 z-50 w-full flex flex-col bg-white dark:bg-[#1A1919] transition-all duration-300 ease-in-out",
+          "sticky top-0 z-50 w-full flex flex-col bg-header-footer transition-all duration-300 ease-in-out",
           isSticky ? "shadow-[var(--shadow-sticky)]" : ""
         )}
       >
         <AnnouncementBar />
-        <Header isSticky={isSticky} />
+        <Header isSticky={isSticky} isCategoriesHidden={isCategoriesHidden} />
       </div>
 
       {/* Sub Navigation / Category Bar - Scrolls away behind/below header */}
-      <Navbar />
+      <Navbar isCategoriesHidden={isCategoriesHidden} />
 
       {/* Dynamic Page Content */}
-      <main className="flex-1 w-full bg-[#FFFFFF] dark:bg-[#1A1919] pb-[70px] lg:pb-0 min-h-screen">
+      <main className="flex-1 w-full bg-background pb-[70px] lg:pb-0 min-h-screen transition-colors duration-500">
         {children}
 
       </main>
@@ -109,5 +110,7 @@ const MainLayout = React.memo(({ children }: MainLayoutProps) => {
     </div>
   );
 });
+
+MainLayout.displayName = 'MainLayout';
 
 export default MainLayout;

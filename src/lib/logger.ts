@@ -7,7 +7,7 @@
 type LogLevel = 'info' | 'warn' | 'error' | 'debug';
 
 interface LogContext {
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const logger = {
@@ -42,4 +42,3 @@ const logger = {
 };
 
 export default logger;
-

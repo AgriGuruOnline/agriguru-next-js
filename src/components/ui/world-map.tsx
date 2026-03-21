@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { motion } from "motion/react";
 import DottedMap from "dotted-map";
 
@@ -22,18 +22,13 @@ export default function WorldMap({
   const map = new DottedMap({ height: 100, grid: "diagonal" });
 
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const svgMap = mounted ? map.getSVG({
+  const svgMap = map.getSVG({
     radius: 0.22,
     color: resolvedTheme === "dark" ? "#FFFFFF40" : "#00000040",
     shape: "circle",
     backgroundColor: resolvedTheme === "dark" ? "black" : "white",
-  }) : "";
+  });
 
   const projectPoint = (lat: number, lng: number) => {
     const x = (lng + 180) * (800 / 360);

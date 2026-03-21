@@ -10,7 +10,7 @@ import { cn } from '@/utils/cn';
  */
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'gradient' | 'danger' | 'success';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'gradient' | 'danger' | 'success' | 'tableTabBtn' | 'simple';
   size?: 'sm' | 'md' | 'lg' | 'icon';
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
@@ -32,6 +32,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       gradient: "bg-gradient-to-r from-[#002E52] to-[#2AAF85] text-white border-0.5 border-gray-border hover:opacity-90",
       danger: "bg-danger text-white shadow-sm hover:bg-danger/90",
       success: "bg-success text-white shadow-sm hover:bg-success/90",
+      tableTabBtn: "w-full h-[47px] md:h-[57px] lg:h-[72px] rounded-[10px] text-gray-900 dark:text-gray-100 bg-white dark:bg-bg-dark-primary",
+      simple: "text-gray-900 dark:text-gray-100 bg-white dark:bg-bg-dark-primary max-w-full h-[30px] sm:h-[45px] px-2 md:px-4 lg:px-6 py-3 gap-2 rounded-md border-0.5 border-gray-border",
     };
 
     // Size styles
